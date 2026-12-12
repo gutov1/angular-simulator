@@ -2,20 +2,23 @@ import { Component } from '@angular/core';
 import { Color } from '../enums/Color';
 import { OfferFeature } from '../app/OfferFeature';
 import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
 
-  companyName: string = 'Румтибет'
+  companyName: string = 'Румтибет';
 
   selectedLocation: string = '';
   selectedDate: string = '';
   selectedParticipants: string = '';
+
+  timer: number = Date.now();
 
   features: OfferFeature[] = [
     {
@@ -36,12 +39,14 @@ export class AppComponent {
       title: 'Лояльные цены',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
-  ]
+  ];
 
   constructor() {
     console.log('красный:', this.isPrimaryColor(Color.RED));
     this.saveLastVisit();
     this.saveVisitCount();
+    
+    setInterval(() => {this.timer = Date.now()}, 1000);
   }
 
   get isSearchDisabled(): boolean {

@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Color } from '../enums/Color';
 import { OfferFeature } from '../app/OfferFeature';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import co from '@angular/common/locales/co';
 
 @Component({
   selector: 'app-root',
@@ -19,6 +20,10 @@ export class AppComponent {
   selectedParticipants: string = '';
 
   timer: number = Date.now();
+
+  count = signal(0);
+
+  isTimerVisible: boolean = false;
 
   features: OfferFeature[] = [
     {
@@ -53,6 +58,28 @@ export class AppComponent {
     return !this.selectedLocation || !this.selectedDate || !this.selectedParticipants;
   }
 
+  get isDecrementDisabled(): boolean {
+    return this.count() === 0;
+  }
+
+  get switchButtonText(): string {
+    return (this.isTimerVisible ? 'Показать дату' : 'Показать кликер'); 
+  }
+
+  increment(): void {
+    this.count.update(value => value + 1);
+  }
+
+  decrement(): void {
+    if (this.count() > 0) {
+      this.count.update(value => value - 1);
+    }
+  }
+
+  toggleHeaderWidget(): void {
+    this.isTimerVisible = !this.isTimerVisible;
+  }
+  
   private isPrimaryColor(color: Color): boolean {
     return color === Color.RED || color === Color.GREEN || color === Color.BLUE;
   }

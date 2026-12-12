@@ -66,19 +66,41 @@
         align-items: center;
         gap: 50px;
 
+        .timer {
+          color: var(--inverted-color);
+        }
+
         .counter {
           display: flex;
           align-items: center;
+          width: 63px;
           gap: 12px;
+          color: var(--inverted-color);
+
+          .counter__btn {
+            cursor: pointer;
+            background-color: transparent;
+            border: 0;
+            color: var(--inverted-color);
+
+            &:disabled {
+              cursor: not-allowed;
+              opacity: 0.5;
+            }
+          }
         }
       }
 
       .header__switch-btn {
         width: 157px;
         height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0; 
         color: var(--link-color);
         background-color: var(--inverted-color);
-        padding: 12px 22px;
+        white-space: nowrap;
       }
     }
   }

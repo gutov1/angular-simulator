@@ -34,15 +34,21 @@
 
     <div class="header__bottom">
       <div class="header__tools">
-        <div class="timer">
-          <p>{{ timer | date:'dd.MM.yyyy HH:mm:ss'}}</p>
-        </div>
-        <div class="counter">
-          <button class="counter__btn">+</button>
-          <div class="counter__value">123</div>
-          <button class="counter__btn">-</button>
-        </div>
-        <button class="button header__switch-btn">Показать дату</button>
+        @if (!isTimerVisible) {
+          <div class="timer">
+            <span>{{ timer | date:'dd.MM.yyyy HH:mm:ss'}}</span>
+          </div>
+        }
+        
+        @else {
+          <div class="counter">
+            <button class="counter__btn" (click)="increment()">+</button>
+            <div class="counter__value">{{count()}}</div>
+            <button [disabled]="isDecrementDisabled" class="counter__btn" (click)="decrement()">-</button>
+          </div>
+        }
+        
+        <button class="button header__switch-btn" (click)="toggleHeaderWidget()">{{switchButtonText}}</button>
       </div>
     </div>
   </div>

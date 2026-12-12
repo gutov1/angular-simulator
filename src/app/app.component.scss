@@ -1,3 +1,25 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--inverted-color);
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loader__icon {
+    animation: spin 1s linear infinite;
+  }
+}
+
 .header {
   position: absolute;
   top: 0;
@@ -142,6 +164,8 @@
       display: flex;
       align-items: flex-start;
       gap: 24px;
+
+
       .search-form__field {
         display: flex;
         flex-direction: column;
@@ -219,6 +243,39 @@
           background-color: var(--inverted-color);
           opacity: 0.5;
         }
+      }
+    }
+
+    .live-input {
+      display: flex; 
+      align-items: center; 
+      gap: 50px; 
+      margin-top: 15px;
+
+      .live-input__control {
+        width: 270px;
+        height: 52px;
+        font-weight: 700;
+        border: 1px solid #E1E3E4;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--inverted-color);
+        padding: 16px;
+        appearance: none;
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        padding-right: 48px;
+        background-image: url('/images/arrow-right-icon.svg');
+        
+        &::placeholder {
+          color: var(--inverted-color);
+          opacity: 1;
+        }
+      }
+      .live-input__result {
+        color: var(--inverted-color);
+        font-weight: 700;
+        font-size: 16px;
       }
     }
   }

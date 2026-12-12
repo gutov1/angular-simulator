@@ -3,7 +3,6 @@ import { Color } from '../enums/Color';
 import { OfferFeature } from '../app/OfferFeature';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import co from '@angular/common/locales/co';
 
 @Component({
   selector: 'app-root',
@@ -24,6 +23,10 @@ export class AppComponent {
   count = signal(0);
 
   isTimerVisible: boolean = false;
+
+  liveText: string = '';
+
+  isLoading: boolean = true;
 
   features: OfferFeature[] = [
     {
@@ -48,6 +51,7 @@ export class AppComponent {
 
   constructor() {
     console.log('красный:', this.isPrimaryColor(Color.RED));
+    this.simulatePageLoad();
     this.saveLastVisit();
     this.saveVisitCount();
     
@@ -93,6 +97,10 @@ export class AppComponent {
     const savedVisits: string | null = localStorage.getItem('visits');
     const count: number = savedVisits ? Number(savedVisits) : 0;
     localStorage.setItem('visits', String(count + 1));
+  }
+
+  private simulatePageLoad(): void {
+    setTimeout(() => {this.isLoading = false},2000);
   }
 
 }

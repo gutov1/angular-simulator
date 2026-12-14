@@ -8,7 +8,7 @@
   <header class="header">
     <div class="container">
       <div class="header__top">
-        <a href="#" class="logo">
+        <a href="#" class="logo" id="header-logo-link">
           <img src="/images/logo-icon.svg" alt="Румтибет">
           <span class="logo__text">{{companyName}}</span>
         </a>
@@ -49,13 +49,13 @@
           
           @else {
             <div class="counter">
-              <button class="counter__btn" (click)="increment()">+</button>
+              <button class="counter__btn" (click)="increment()" id="header-counter-increment-button">+</button>
               <div class="counter__value">{{count()}}</div>
-              <button [disabled]="isDecrementDisabled" class="counter__btn" (click)="decrement()">-</button>
+              <button [disabled]="isDecrementDisabled" class="counter__btn" (click)="decrement()" id="header-counter-decrement-button">-</button>
             </div>
           }
           
-          <button class="button header__switch-btn" (click)="toggleHeaderWidget()">{{switchButtonText}}</button>
+          <button class="button header__switch-btn" (click)="toggleHeaderWidget()" id="header-widget-toggle-button">{{switchButtonText}}</button>
         </div>
       </div>
     </div>
@@ -124,7 +124,7 @@
         
         <div class="about__video-box">
           <img src="/images/house-in-forest.jpg" alt="house-in-forest">
-          <button class="about__play-btn" aria-label="Смотреть видео">
+          <button class="about__play-btn" aria-label="Смотреть видео" id="about-play-video-button">
             <img src="/images/play-icon.svg" alt="play-icon">
           </button>
         </div>
@@ -134,7 +134,7 @@
         <span class="section-subtitle">о нашем походе</span>
         <h2 class="section-title">Исследуйте все горные массивы мира вместе с нами</h2>            
         <p class="section-desc">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
-        <button href="#" class="button about__button">Программа тура</button>
+        <button class="button about__button" id="about-tour-program-button">Программа тура</button>
       </div>
     </div>
   </section>
@@ -151,7 +151,7 @@
             @for (item of features; track item.id) {
               <div class="offers__feature">
                 <div class="offers__feature-icon">
-                  <img [src]="item.icon" [alt]="item.title">
+                  <img [src]="'/images/offers/' + item.icon + '.svg'" [alt]="item.title">
                 </div>
 
                 <div class="offers__feature-body">
@@ -164,7 +164,7 @@
           
         </div>
           
-        <button href="#" class="button about__button">Стоимость программ</button>
+        <button class="button about__button" id="offers-program-prices-button">Стоимость программ</button>
       </div>
 
       <div class="offers__gallery">

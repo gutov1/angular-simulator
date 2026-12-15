@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component} from '@angular/core';
 import { Color } from '../enums/Color';
 import { OfferFeature } from '../app/OfferFeature';
 import { FormsModule } from '@angular/forms';
@@ -20,7 +20,7 @@ export class AppComponent {
 
   timer: number = Date.now();
 
-  count = signal(0);
+  count:number = 0;
 
   isTimerVisible: boolean = false;
 
@@ -63,7 +63,7 @@ export class AppComponent {
   }
 
   get isDecrementDisabled(): boolean {
-    return this.count() === 0;
+    return this.count === 0;
   }
 
   get switchButtonText(): string {
@@ -71,12 +71,12 @@ export class AppComponent {
   }
 
   increment(): void {
-    this.count.update(value => value + 1);
+    this.count++;
   }
 
   decrement(): void {
-    if (this.count() > 0) {
-      this.count.update(value => value - 1);
+    if (this.count > 0) {
+      this.count--;
     }
   }
 
